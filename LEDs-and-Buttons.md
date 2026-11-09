@@ -46,9 +46,22 @@ The button is the standard OpenWrt reset button (`KEY_RESTART`). Standard OpenWr
 - press and release within 1 second: reboot
 - hold 5 seconds or more, then release: **factory reset** (all settings are erased)
 
+> **Different from the stock firmware.** On the stock firmware, holding the button for 5 seconds or more *reboots* the router (it saves its log first, with ALM orange). On OpenWrt the same long press **erases all settings**. For a plain reboot, press briefly.
+
 ## DIP switches
 
-The 4-way DIP switch is visible to OpenWrt as switches `BTN_0` to `BTN_3` (ON = pressed), so a script in `/etc/rc.button/` or `/etc/hotplug.d/button/` can react to it. No function is assigned to them in this image.
+The 4-way DIP switch is visible to OpenWrt as switches `BTN_0` to `BTN_3` (ON = pressed), so a script in `/etc/rc.button/` or `/etc/hotplug.d/button/` can react to it. No function is assigned to them in this image. In OpenWrt they are named `dip1` to `dip4` (switches 1 to 4).
+
+The stock firmware reads them at power-on. Its settings, from NEC's manual (change them only with the power off):
+
+| SW1 | SW2 | SW3 | SW4 | Stock firmware |
+|---|---|---|---|---|
+| OFF | OFF | OFF | OFF | normal operation (factory setting) |
+| OFF | ON | ON | OFF | Wi-Fi client mode |
+| OFF | OFF | ON | OFF | initial setup mode (starts without a SIM) |
+| ON | ON | ON | ON | **factory reset** of the stock settings |
+
+Keep all four OFF. If you go back to the stock firmware, a switch left ON changes how it starts, and all ON erases its settings.
 
 ## External hardware watchdog
 

@@ -34,11 +34,12 @@ Releases marked *pre-release* have not been flashed to a device in exactly that 
 |---|---|
 | SoC | Qualcomm Atheros AR9344 (MIPS 74Kc) |
 | Flash / RAM | 16 MiB SPI NOR / 128 MiB |
-| Wi-Fi | 2.4 GHz 802.11n 2x2 (built-in) |
+| Wi-Fi | 2.4 GHz 802.11b/g/n (radio in the SoC), channels 1–13, one external antenna connector |
 | Ethernet | 2 RJ45: `LAN1` (also printed `WAN`) and `LAN2`, 100 Mbit/s |
-| LTE | AM Telecom AMM570 (Qualcomm MDM9207, LTE Cat.4) on internal USB |
+| LTE | AM Telecom AMM570 (Qualcomm MDM9207, LTE Cat.4) on internal USB; bands 1, 8, 18, 19; two external antennas (`ANT1` main, `ANT2` sub) |
 | Other | external hardware watchdog, Epson RX-8010SJ RTC, 2 temperature sensors, ANT / COM / ALM LEDs, reset button, 4-way DIP switch |
 | Serial | internal header, 115200 8N1 (U-Boot and Linux console) |
+| Power | DC 12–24 V (AC adapter supplied), 10 W or less; operating temperature −20 to +60 °C |
 
 ## Source
 

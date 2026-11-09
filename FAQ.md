@@ -5,7 +5,7 @@
 - **The factory image has no LTE.** It only exists to get from the stock firmware to the sysupgrade image.
 - **Kernel modules from the official OpenWrt repository usually do not install** (different kernel build). Userspace packages install fine. Build your own image if you need a kernel module.
 - **Only a povo SIM (KDDI network) has been tested.** Other SIMs should work with the right APN; reports are welcome.
-- **Going back to the stock firmware has not been tested yet**, and needs your own backup (see [[Recovery and Back to Stock|Recovery-and-Back-to-Stock]]).
+- **Going back to the stock firmware has not been tested yet.** It needs your own backup or an official firmware file from NEC (see [[Recovery and Back to Stock|Recovery-and-Back-to-Stock]]).
 - **Temperature sensors:** the raw values in `/sys/class/hwmon` are half the real temperature (the exact sensor chip is not known yet). The ALM LED takes this into account.
 - Wi-Fi is 2.4 GHz only (hardware).
 
@@ -24,10 +24,16 @@ In Japan, **JP**. The country is not stored in the unit's calibration data (`art
     uci commit wireless
     wifi
 
-Keep the transmit power at its default and use the built-in antennas only.
+Keep the transmit power at its default, and use only the antennas supplied with the unit (or ones NEC specifies): Japanese radio law does not allow other antennas on this device.
+
+**Which LTE bands does it support?**
+Bands 1 (2.1 GHz), 8 (900 MHz), 18 and 19 (800 MHz), according to NEC's specifications. Connect both LTE antennas: `ANT1` is the main one, `ANT2` the sub.
 
 **Can I lock the LTE band?**
 Not from the image. The card picks the band itself, which has worked well in testing.
+
+**The reset button erased my settings.**
+On OpenWrt, holding the button for 5 seconds or more is a factory reset; on the stock firmware it was a reboot. See [[LEDs and Buttons|LEDs-and-Buttons]].
 
 **Why are there two LTE programs, ModemManager and um310r-modem?**
 ModemManager does the standard work (connection, SMS). um310r-modem adds what is specific to this router: the ANT/COM LEDs, the detailed signal values, the switch of the card to MBIM mode, and recovery when the card or ModemManager gets stuck.
