@@ -1,0 +1,30 @@
+# FAQ and Known Limitations
+
+## Known limitations
+
+- **The factory image has no LTE.** It only exists to get from the stock firmware to the sysupgrade image.
+- **Kernel modules from the official OpenWrt repository usually do not install** (different kernel build). Userspace packages install fine. Build your own image if you need a kernel module.
+- **Only a povo SIM (KDDI network) has been tested.** Other SIMs should work with the right APN; reports are welcome.
+- **Going back to the stock firmware has not been tested yet**, and needs your own backup (see [[Recovery and Back to Stock|Recovery-and-Back-to-Stock]]).
+- **Temperature sensors:** the raw values in `/sys/class/hwmon` are half the real temperature (the exact sensor chip is not known yet). The ALM LED takes this into account.
+- Wi-Fi is 2.4 GHz only (hardware).
+
+## FAQ
+
+**Which Ethernet jack is which?**
+`LAN2` is the LAN (192.168.1.1). `LAN1` (also printed `WAN`) is OpenWrt's WAN port and gets an address by DHCP, so the router also works behind another router without LTE.
+
+**LTE does not connect.**
+Check *Network → LTE*: if it says "Not registered" or "Searching", the problem is the signal or the SIM; if it says "Registered" but the connection stays down, check the APN under *Network → Interfaces → WWAN*. `logread -e ModemManager -e um310r` shows what happened.
+
+**Can I lock the LTE band?**
+Not from the image. The card picks the band itself, which has worked well in testing.
+
+**Why are there two LTE programs, ModemManager and um310r-modem?**
+ModemManager does the standard work (connection, SMS). um310r-modem adds what is specific to this router: the ANT/COM LEDs, the detailed signal values, the switch of the card to MBIM mode, and recovery when the card or ModemManager gets stuck.
+
+**Will this be in official OpenWrt?**
+The device support is being prepared for upstream OpenWrt. An official image would contain the basic LTE connection, but not the LTE page, SMS or LED helper from this project.
+
+**Does this include anything from the stock firmware?**
+No. Nothing from NEC's firmware is included or distributed; the hardware details were worked out on a real unit.
