@@ -17,6 +17,15 @@
 **LTE does not connect.**
 Check *Network → LTE*: if it says "Not registered" or "Searching", the problem is the signal or the SIM; if it says "Registered" but the connection stays down, check the APN under *Network → Interfaces → WWAN*. `logread -e ModemManager -e um310r` shows what happened.
 
+**Which Wi-Fi country should I set?**
+In Japan, **JP**. The country is not stored in the unit's calibration data (`art`), and the image does not set one, so a fresh install uses the US rules: channels 1–11, channels 12–13 unavailable. Set it before you turn Wi-Fi on, in *Network → Wireless → Edit → Advanced Settings → Country Code*, or from the shell:
+
+    uci set wireless.radio0.country='JP'
+    uci commit wireless
+    wifi
+
+Keep the transmit power at its default and use the built-in antennas only.
+
 **Can I lock the LTE band?**
 Not from the image. The card picks the band itself, which has worked well in testing.
 

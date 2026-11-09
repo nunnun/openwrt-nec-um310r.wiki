@@ -40,6 +40,7 @@ Keep these files somewhere safe and private:
   1. set a root password: *System → Administration*
   2. check the APN: *Network → Interfaces → WWAN → Edit*. The default is `povo.jp`; see [[LTE and SMS|LTE-and-SMS]] for other SIMs.
   3. optionally turn on Wi-Fi: *Network → Wireless* (it is off by default, as in every OpenWrt image)
+     - before enabling it, set the country: *Network → Wireless → Edit → Advanced Settings → Country Code* → **JP - Japan**. The unit's calibration data carries no country, so without this OpenWrt uses the US rules (channels 12 and 13 unavailable). Leave the transmit power at its default. See the [[FAQ]] ("Which Wi-Fi country should I set?").
 - *Network → LTE* shows the signal and the SIM's SMS messages.
 
 The LuCI language follows your browser; English and Japanese are included (*System → System → Language and Style* to fix it).
