@@ -23,6 +23,7 @@ Images are on the [Releases](https://github.com/nunnun/openwrt-nec-um310r/releas
 |---|---|
 | `…-initramfs-factory.bin` | first install only, uploaded from the **stock** web UI |
 | `…-squashfs-sysupgrade.bin` | the firmware itself, flashed from OpenWrt |
+| `…-tailscale-squashfs-sysupgrade.bin` | the same with [Tailscale](Features#tailscale-image) (releases after v0.2.0); less flash left for settings and packages |
 | `….manifest` | list of packages in the image |
 | `BUILDINFO`, `sha256sums` | source commit, checksums |
 

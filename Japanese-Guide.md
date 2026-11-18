@@ -15,10 +15,11 @@ NEC uM310R 向けの非公式 OpenWrt です。NEC、AM Telecom とは関係あ�
 - ANT / COM / ALM の LED は純正ファームウェアと同じ動き
 - 外部ハードウェアウォッチドッグ、RTC（電源を入れ直しても時刻を保持）
 - LuCI は英語と日本語
+- Tailscale（v0.2.0 より後のリリースの `…-tailscale-squashfs-sysupgrade.bin` のみ。機能を絞った tailscale-tiny で、設定や追加パッケージに使える flash の空きは約 1.5 MB になります。通常のイメージは約 5.5 MB。設定手順は [Features](Features#tailscale-image) を見てください）
 
 ## インストール
 
-用意するもの：[Releases](https://github.com/nunnun/openwrt-nec-um310r/releases) の `…-initramfs-factory.bin` と `…-squashfs-sysupgrade.bin`（`sha256sums` で確認）、LAN ケーブルでつないだパソコン（DHCP で自動取得）、純正 Web 画面のログイン情報。
+用意するもの：[Releases](https://github.com/nunnun/openwrt-nec-um310r/releases) の `…-initramfs-factory.bin` と `…-squashfs-sysupgrade.bin`（Tailscale を使うなら代わりに `…-tailscale-squashfs-sysupgrade.bin`。`sha256sums` で確認）、LAN ケーブルでつないだパソコン（DHCP で自動取得）、純正 Web 画面のログイン情報。
 
 1. **純正 Web 画面から factory イメージを入れる**
    メンテナンス → ファームウェア で `…-initramfs-factory.bin` をアップロードします。40 秒ほどで書き込みが終わり、再起動します。これは RAM 上で動く小さな OpenWrt で、LTE は使えません。
@@ -27,7 +28,7 @@ NEC uM310R 向けの非公式 OpenWrt です。NEC、AM Telecom とは関係あ�
    - `firmware` は純正ファームウェアに戻すときに必要です。このプロジェクトは純正ファームウェアを配布していないので、なくすと誰にも代わりを渡せません。
    - `art` にはその個体の Wi-Fi 校正値と MAC アドレスが入っています。
 3. **sysupgrade イメージを書き込む**
-   同じ画面の **新しいファームウェアイメージを書き込む**（Flash new firmware image）で `…-squashfs-sysupgrade.bin` を選び、**「設定を保持」（Keep settings）のチェックを外して** 進めます。書き込み中は ALM が赤く点灯し、数分で再起動します。
+   同じ画面の **新しいファームウェアイメージを書き込む**（Flash new firmware image）で `…-squashfs-sysupgrade.bin`（または `…-tailscale-squashfs-sysupgrade.bin`）を選び、**「設定を保持」（Keep settings）のチェックを外して** 進めます。書き込み中は ALM が赤く点灯し、数分で再起動します。
 4. **初回起動**
    初回だけ、純正ファームウェアが設定した LTE カードのモードを MBIM に切り替えるので、30 秒ほど余計にかかります。その後は自動で LTE につながります。
    - root パスワードを設定します（システム → 管理）
@@ -35,7 +36,7 @@ NEC uM310R 向けの非公式 OpenWrt です。NEC、AM Telecom とは関係あ�
    - Wi-Fi は初期状態でオフです（ネットワーク → 無線）
    - Wi-Fi をオンにする前に、国コードを **JP - Japan** にしてください（ネットワーク → 無線 → 編集 → 詳細設定 → 国コード）。この個体の校正データ（`art`）には国の情報がなく、イメージでも設定していないため、そのままだと米国の規則（チャンネル 1〜11、12・13 は使えない）で動きます。送信出力は初期値のままにし、アンテナは付属品（または NEC 指定品）だけを使ってください。それ以外のアンテナをつなぐことは電波法で認められていません。シェルからなら `uci set wireless.radio0.country='JP'; uci commit wireless; wifi` です。
 
-**更新するとき：** 新しい `…-squashfs-sysupgrade.bin` を同じ画面から書き込みます。設定は保持できます。
+**更新するとき：** 新しい `…-squashfs-sysupgrade.bin`（または `…-tailscale-squashfs-sysupgrade.bin`）を同じ画面から書き込みます。設定は保持できます。通常版と Tailscale 版の切り替えも同じ方法でできます。
 
 ## LED
 

@@ -2,7 +2,7 @@
 
 You need:
 
-- the two images from [Releases](https://github.com/nunnun/openwrt-nec-um310r/releases): `…-initramfs-factory.bin` and `…-squashfs-sysupgrade.bin` (check them against `sha256sums`)
+- the two images from [Releases](https://github.com/nunnun/openwrt-nec-um310r/releases): `…-initramfs-factory.bin` and `…-squashfs-sysupgrade.bin` (check them against `sha256sums`). If you want Tailscale, take `…-tailscale-squashfs-sysupgrade.bin` instead of `…-squashfs-sysupgrade.bin` (see [Features](Features#tailscale-image))
 - a computer with an Ethernet cable, set to get its address by DHCP
 - the login for the stock web UI
 
@@ -29,7 +29,7 @@ Keep these files somewhere safe and private:
 
 ## 3. Flash the sysupgrade image
 
-1. Still in *System → Backup / Flash Firmware*, under **Flash new firmware image**, choose `…-squashfs-sysupgrade.bin`.
+1. Still in *System → Backup / Flash Firmware*, under **Flash new firmware image**, choose `…-squashfs-sysupgrade.bin` (or `…-tailscale-squashfs-sysupgrade.bin`).
 2. **Untick "Keep settings"**, then continue.
 3. The router writes the image and reboots (a few minutes). The ALM LED is red while it writes.
 
@@ -47,6 +47,6 @@ The LuCI language follows your browser; English and Japanese are included (*Syst
 
 ## Updating
 
-Download a newer `…-squashfs-sysupgrade.bin` and flash it in *System → Backup / Flash Firmware*. Settings can be kept.
+Download a newer `…-squashfs-sysupgrade.bin` (or `…-tailscale-squashfs-sysupgrade.bin`) and flash it in *System → Backup / Flash Firmware*. Settings can be kept. You can switch between the plain and the Tailscale image this way too.
 
 Note: these images are built by this project, so OpenWrt's online upgrade tools (Attended Sysupgrade, `owut`) do not apply.

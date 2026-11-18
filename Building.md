@@ -10,10 +10,11 @@ The images end up in `nec-um310r/out/`.
 
 ## What the build does
 
-`build.sh` runs two passes:
+`build.sh` runs three passes:
 
 1. **factory:** the full configuration, but with ModemManager and the LTE helper packages built only as modules, so that the RAM image fits the stock firmware slot. The result is wrapped for the stock web UI (`nec-um310r/tools/mkum310r_factory.py`). The plain `bin/targets/ath79/generic/openwrt-ath79-generic-nec_um310r-initramfs-kernel.bin` from this pass is the one to boot over TFTP.
-2. **full:** the full configuration → `…-squashfs-sysupgrade.bin`.
+2. **full:** the full configuration → `…-tailscale-squashfs-sysupgrade.bin`.
+3. **full without Tailscale:** `tailscale-tiny` turned into a module and only the image rebuilt (under a minute) → `…-squashfs-sysupgrade.bin`. `kmod-tun` stays in both images, since kernel modules from the OpenWrt servers do not match this kernel.
 
 ## Files
 
@@ -25,7 +26,7 @@ The images end up in `nec-um310r/out/`.
 | `nec-um310r/build.sh` | the build script |
 | `.github/workflows/nec-um310r.yml` | the workflow |
 
-To add packages, add `CONFIG_PACKAGE_<name>=y` lines to `full.diffconfig`. Keep the sysupgrade image under the 15040 KiB limit.
+To add packages, add `CONFIG_PACKAGE_<name>=y` lines to `full.diffconfig`. Keep the sysupgrade images (the Tailscale one is the larger) under the 15040 KiB limit.
 
 The LTE helper and the LuCI LTE page come from a separate package feed; `build.sh` adds it. Set `UM310R_FEED` to a local directory or git URL to use another copy.
 
